@@ -1,4 +1,5 @@
 ﻿using appointments_backend.Entities.Base;
+using appointments_backend.Enums;
 
 namespace appointments_backend.Models
 {
@@ -8,13 +9,13 @@ namespace appointments_backend.Models
         public string Name { get; set; } = string.Empty!;
         public string Username { get; set; } = string.Empty!;
         public string Password { get; set; } = string.Empty!;
-        public bool IsAdmin { get; set; } 
+        public UserRoles Role { get; set; } 
         
-        public User Register(
+        public User SignUp(
             string name, 
             string username, 
             string password,
-            bool isAdmin)
+            UserRoles role)
         {
             return new User
             {
@@ -22,7 +23,7 @@ namespace appointments_backend.Models
                 Name = name,
                 Username = username,
                 Password = password,
-                IsAdmin = isAdmin
+                Role = role
             };
         }
     }
